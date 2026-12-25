@@ -119,6 +119,14 @@ module Link = {
     ~children: React.element,
     ~className: string=?,
     ~scroll: bool=?,
+    // Plain attributes of the rendered <a>, which next/link passes through.
+    @as("aria-label") ~ariaLabel: string=?,
+    @as("aria-current")
+    ~ariaCurrent: [#page | #step | #location | #date | #time | #"true" | #"false"]=?,
+    ~title: string=?,
+    ~id: string=?,
+    ~target: string=?,
+    ~rel: string=?,
   ) => React.element = "default"
 }
 
