@@ -41,7 +41,9 @@ external title: string => title = "%identity"
 external titleTemplate: titleTemplate => title = "%identity"
 external titleAbsolute: titleAbsolute => title = "%identity"
 
-type alternates = {canonical?: string}
+// `languages`: the `hreflang` links of the page, by language tag ("en",
+// "hu", "x-default"), each with its address.
+type alternates = {canonical?: string, languages?: dict<string>}
 
 type ogImage = {url: string, width?: int, height?: int, alt?: string}
 

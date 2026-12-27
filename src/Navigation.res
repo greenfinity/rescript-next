@@ -19,6 +19,11 @@ external useSelectedLayoutSegments: (~parallelRoutesKey: string=?) => array<stri
 external usePathname: unit => string = "usePathname"
 @module("next/navigation")
 external useParams: unit => dict<string> = "useParams"
+/* `useParams` where it may be called outside the App Router, in which it gives
+ * `null`: in the Pages Router, or in a component rendered on its own (a test).
+ * `None` there. */
+@module("next/navigation") @return(nullable)
+external useParamsOption: unit => option<dict<string>> = "useParams"
 
 module Router = {
   type t = {
