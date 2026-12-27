@@ -19,24 +19,24 @@ describe("Metadata.alternates", () => {
   test("takes the hreflang links by language, in their order", () => {
     let metadata: Metadata.t = {
       alternates: {
-        languages: Dict.fromArray([("en", "/en/x"), ("hu", "/hu/x"), ("x-default", "/en/x")]),
+        languages: Dict.fromArray([("en", "/en/x"), ("fr", "/fr/x"), ("x-default", "/en/x")]),
       },
     }
     metadata
     ->asJson
     ->JSON.stringify
     ->expect
-    ->toEqual(`{"alternates":{"languages":{"en":"/en/x","hu":"/hu/x","x-default":"/en/x"}}}`)
+    ->toEqual(`{"alternates":{"languages":{"en":"/en/x","fr":"/fr/x","x-default":"/en/x"}}}`)
   })
 
   test("takes both", () => {
     let metadata: Metadata.t = {
-      alternates: {canonical: "/en/x", languages: Dict.fromArray([("hu", "/hu/x")])},
+      alternates: {canonical: "/en/x", languages: Dict.fromArray([("fr", "/fr/x")])},
     }
     metadata
     ->asJson
     ->JSON.stringify
     ->expect
-    ->toEqual(`{"alternates":{"canonical":"/en/x","languages":{"hu":"/hu/x"}}}`)
+    ->toEqual(`{"alternates":{"canonical":"/en/x","languages":{"fr":"/fr/x"}}}`)
   })
 })
