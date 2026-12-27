@@ -19,6 +19,13 @@ external useSelectedLayoutSegments: (~parallelRoutesKey: string=?) => array<stri
 external usePathname: unit => string = "usePathname"
 @module("next/navigation")
 external useParams: unit => dict<string> = "useParams"
+/* `useParams` as an option: `None` for the `null` that Next.js gives where
+ * the context of the parameters is not filled: in a component rendered on its
+ * own (a test), and in the Pages Router while its router is not ready. Once
+ * that router is ready the Pages Router gives the parameters too, so `None`
+ * does not say which router the component is in. */
+@module("next/navigation") @return(nullable)
+external useParamsOption: unit => option<dict<string>> = "useParams"
 
 module Router = {
   type t = {
